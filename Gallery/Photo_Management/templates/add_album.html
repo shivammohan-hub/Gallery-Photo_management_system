@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100">
+
+<div class="fixed top-0 left-0 w-full bg-white border-b shadow-sm">
+    <div class="px-32 py-5 flex items-center justify-between">
+
+        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <div>
+                <h1 class="text-3xl font-bold tracking-wide text-slate-900">GALLERY</h1>
+            </div>
+        </a>
+
+        <div class="flex items-center gap-8 text-md font-medium">
+            <a href="{% url 'home' %}" class="hover:text-sky-600">Home</a>
+
+            <a href="{% url 'album' %}" class="hover:text-sky-600">Albums</a>
+
+            <a href="{% url 'add_album' %}" class="hover:text-sky-600">Add Album</a>
+
+            <a href="{% url 'add_photo' %}" class="hover:text-sky-600">Add Photo</a>
+        </div>
+
+    </div>
+</div>
+
+<div class="max-w-3xl mx-auto pt-32 pb-12 px-5">
+
+    <form action=""
+          method="post"
+          class="bg-white rounded-3xl shadow-xl p-10 flex flex-col gap-6">
+
+        {% csrf_token %}
+
+        <div>
+            <h1 class="text-3xl font-bold text-slate-800">Create New Album</h1>
+        </div>
+
+        <div class="flex flex-col gap-2">
+
+            <label class="block font-semibold text-slate-700 ">Album Name :</label>
+            <input
+                type="text"
+                name="albumName"
+                placeholder="Enter album name..."
+                class="border border-slate-300 rounded px-5 py-3 ">
+        </div>
+
+        <div class="flex flex-col gap-2">
+
+            <label class="font-semibold text-slate-700">Description</label>
+
+            <textarea
+                name="description"
+                rows="6"
+                placeholder="Write a short description about this album..."
+                class="w-full border border-slate-300 rounded-xl px-5 py-3"></textarea>
+        </div>
+        
+        <input
+            type="submit"
+            class="flex-1 bg-sky-500 hover:bg-sky-600 text-white py-3 rounded-xl font-semibold shadow" value="Create Album">
+
+    </form>
+
+</div>
+
+</body>
+</html>

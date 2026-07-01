@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100">
+
+<div class="fixed top-0 left-0 w-full bg-white border-b shadow-sm">
+    <div class="px-32 py-5 flex items-center justify-between">
+
+        <a href="{% url 'home' %}" class="flex items-center gap-3">
+            <div>
+                <h1 class="text-3xl font-bold tracking-wide text-slate-900">GALLERY</h1>
+            </div>
+        </a>
+
+        <div class="flex items-center gap-8 text-md font-medium">
+            <a href="{% url 'home' %}" class="hover:text-sky-600">Home</a>
+
+            <a href="{% url 'album' %}" class="hover:text-sky-600">Albums</a>
+
+            <a href="{% url 'add_album' %}" class="hover:text-sky-600">Add Album</a>
+
+            <a href="{% url 'add_photo' %}" class="hover:text-sky-600">Add Photo</a>
+        </div>
+
+    </div>
+</div>
+
+<div class="flex gap-8 p-10 mt-12">
+    <div class="w-[20%]">
+        <div class="flex flex-col gap-4 bg-white rounded-xl shadow-lg p-5">
+            <a href="{% url 'album' %}" class="text-3xl px-5 font-bold text-slate-900 ">Albums</a>
+            <div class="flex flex-col gap-3">
+                <a href="{% url 'home' %}" class="border hover:bg-sky-50 rounded px-4 py-3 font-semibold">All Photos</a>
+                    {% for a in albums %}
+                        <a href="{% url 'filterByAlbum' a.id %}" class="border rounded px-4 py-3 hover:bg-sky-50 font-semibold">{{ a.albumName }}</a>
+                    {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="w-[80%] flex flex-col gap-6 bg-white rounded-xl shadow-lg p-8">
+
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-bold text-slate-800">{{ album.albumName }}</h1>
+                <p class="text-slate-500 mt-2">{{ album.description }}</p>
+            </div>
+            <a href="{% url 'add_photo' %}" class="font-bold bg-sky-500 text-white px-5 py-2 rounded-full shadow hover:bg-sky-600">+ Upload Photo</a>
+        </div>
+
+        <div class="grid grid-cols-5 gap-7">
+            {% for p in photos %}
+
+            <div class="rounded border">
+                <img src="{{ p.image.url }}" class="rounded w-full h-40 object-cover">
+                <h3 class="font-semibold text-center text-sm p-2">{{ p.photoTitle }}</h3>
+            </div>
+
+            {% empty %}
+
+            <div class="col-span-full text-center py-20">
+                <h3 class="text-2xl font-semibold text-slate-500">No Photos Found</h3>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
